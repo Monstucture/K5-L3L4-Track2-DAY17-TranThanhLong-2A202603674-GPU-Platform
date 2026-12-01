@@ -7,11 +7,15 @@ There are two separate problems in the code below.
 """
 from __future__ import annotations
 
+import hashlib
+
 
 def shard_key(parcel_id: str) -> str:
     # parcel ids look like "HCM-0042-0000137": depot - route - sequence
-    return parcel_id.split("-")[0]
+    # whole id, not the depot: HCM alone is ~45% of parcels, so keying by depot overloads one worker
+    return parcel_id
 
 
 def shard_of(key: str, n: int) -> int:
-    return hash(key) % n
+    # built-in hash() is salted per process (PYTHONHASHSEED), so spawn workers disagree; sha1 is stable
+    return int.from_bytes(hashlib.sha1(key.encode()).digest()[:8], "big") % n
