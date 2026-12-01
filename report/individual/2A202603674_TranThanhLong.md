@@ -1,16 +1,14 @@
 # Báo cáo cá nhân · Lab 17
 
-> Đổi tên file theo `MSSV_HoTen.md`, điền thông tin thật và thay các đoạn hướng dẫn bên dưới bằng phần trình bày của bạn. Không dùng AI viết báo cáo thay mình. Các link có sẵn trỏ đến nơi bạn sẽ tạo bằng chứng; kiểm tra lại trước khi nộp.
-
 ## 1. Thông tin học viên
 
-- Họ và tên:
-- MSSV:
-- Lớp:
-- Email:
+- Họ và tên: Trần Thanh Long
+- MSSV: 2A202603674
+- Lớp: L3 - Track 2
+- Email: 26ai.longtt2@vinuni.edu.vn
 - Link repo bài nộp:
-- Ngày học Day17 theo lịch lớp:
-- Môi trường S1 và laptop S2:
+- Ngày học Day17 theo lịch lớp: 1/12/2026
+- Môi trường S1 và laptop S2: 
 - Nguồn S1: số đo GPU của mình hoặc fixture dự phòng; ghi rõ lựa chọn và lý do.
 
 ## 2. Tóm tắt cách làm
