@@ -1,0 +1,75 @@
+# Tier llm-generate: vLLM serving an 8B model, 1 dedicated H100 per replica (design.yaml).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-generate
+  labels: {app: rag-chatbot, tier: llm-generate}
+spec:
+  replicas: 4                      # replicas_min; KEDA (llm-autoscale.yaml) scales 4..65
+  selector:
+    matchLabels: {app: rag-chatbot, tier: llm-generate}
+  template:
+    metadata:
+      labels: {app: rag-chatbot, tier: llm-generate}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-H100-80GB-HBM3
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      terminationGracePeriodSeconds: 60   # let in-flight streams (~4 s each) finish
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.6.3
+          args:
+            - --model=/models/llama-3.1-8b-instruct
+            - --max-model-len=8192          # prompts > 8k tokens rejected (failure mode: KV cache full)
+            - --max-num-seqs=128
+            - --gpu-memory-utilization=0.90
+          ports:
+            - {name: http, containerPort: 8000}
+          resources:
+            requests: {cpu: "8", memory: 32Gi, nvidia.com/gpu: 1}
+            limits: {memory: 32Gi, nvidia.com/gpu: 1}
+          # cold start ~90 s: allow up to 5 min before liveness kicks in
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+            failureThreshold: 30
+          # /health returns 200 only once weights are loaded on the GPU
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - name: models               # pre-pulled weights on a shared volume, avoids 16 GB download per pod
+          persistentVolumeClaim: {claimName: llm-weights, readOnly: true}
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 8Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-generate
+spec:
+  selector: {app: rag-chatbot, tier: llm-generate}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: llm-generate
+spec:
+  minAvailable: 3
+  selector:
+    matchLabels: {app: rag-chatbot, tier: llm-generate}
