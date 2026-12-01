@@ -1,0 +1,130 @@
+{
+  "time": 1796137701.7084992,
+  "matrix": {
+    "n": 8,
+    "seconds": {
+      "w1/sequential": 1.2300963000016054,
+      "w1/threads": 1.2488998000044376,
+      "w1/processes": 0.44910389999859035,
+      "w1/async": 1.4931280000018887,
+      "w2/sequential": 0.7666147999989334,
+      "w2/threads": 0.09387369999603834,
+      "w2/processes": 0.3743113000091398,
+      "w2/async": 0.7809303000103682,
+      "w3/sequential": 6.75899400000344,
+      "w3/threads": 0.8721827000117628,
+      "w3/processes": 0.994376500006183,
+      "w3/async": 0.8815012999984901
+    },
+    "time": 1796135931.5395994,
+    "fingerprint": {
+      "python": "3.12.10",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 24,
+      "node_hash": "514bd8296afd",
+      "time": 1796135931.573126,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "driver": "617.42",
+        "memory": "12227 MiB",
+        "uuid_hash": "cb51f3435170"
+      },
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "torch_hip": null,
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "capability": [
+        12,
+        0
+      ],
+      "cudnn": 91900,
+      "mps_available": false
+    },
+    "predictions_sha": "e1c2fdbf07ee4f7b",
+    "predictions_mtime": 1796135902.911087
+  },
+  "scale_w1_processes": {
+    "w": "w1",
+    "mode": "processes",
+    "seconds": {
+      "1": 1.7467562000092585,
+      "2": 1.0663230999925872,
+      "4": 0.7346301000070525,
+      "8": 0.5738549000088824
+    },
+    "time": 1796135243.0895655,
+    "fingerprint": {
+      "python": "3.12.10",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 24,
+      "node_hash": "514bd8296afd",
+      "time": 1796135243.1323152,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "driver": "617.42",
+        "memory": "12227 MiB",
+        "uuid_hash": "cb51f3435170"
+      },
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "torch_hip": null,
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "capability": [
+        12,
+        0
+      ],
+      "cudnn": 91900,
+      "mps_available": false
+    }
+  },
+  "shard": {
+    "n": 4,
+    "total": 6000,
+    "processed_once": 6000,
+    "duplicates": 0,
+    "missing": 0,
+    "per_worker": {
+      "0": 1451,
+      "1": 1528,
+      "2": 1493,
+      "3": 1528
+    },
+    "per_worker_s": {
+      "0": 0.35824880001018755,
+      "1": 0.343098999990616,
+      "2": 0.3909958000003826,
+      "3": 0.3677252000052249
+    },
+    "wall_s": 1.1340858999901684,
+    "imbalance": 1.0186666666666666,
+    "time": 1796137460.2923687
+  },
+  "autoscale_cpu_sim": {
+    "seed": 1375,
+    "cold_s": 13.52411429998756,
+    "p95_wait_s": 96,
+    "slo_violation_rate": 0.9073275862068966,
+    "worker_seconds": 177.0,
+    "late_task_seconds": 62321.0,
+    "cost": 12641.2,
+    "scale_changes": 0,
+    "served": 1392,
+    "time": 1796137545.5424535
+  },
+  "autoscale_queue_sim": {
+    "seed": 1375,
+    "cold_s": 13.52411429998756,
+    "p95_wait_s": 5,
+    "slo_violation_rate": 0.1752873563218391,
+    "worker_seconds": 410.0,
+    "late_task_seconds": 542.0,
+    "cost": 518.4,
+    "scale_changes": 7,
+    "served": 1392,
+    "time": 1796137640.3590977
+  }
+}
