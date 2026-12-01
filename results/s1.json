@@ -1,0 +1,11 @@
+{
+  "source": "bench_opt6.json",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "valid": true,
+  "X_gpu_img_s": 11828.258419129219,
+  "batch": 64,
+  "p50_ms": 2.1619500112137757,
+  "p95_ms": 2.925099997810321,
+  "T_cold_s": 13.52411429998756,
+  "time": 1796133894.3933294
+}
